@@ -332,7 +332,7 @@
         "name": "Refresh sm_pharmacy_sales",
         "dependsOn": [
           {
-            "activity": "Gold usp_build_all",
+            "activity": "Wait before refresh",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -379,6 +379,21 @@
         "dependsOn": [
           {
             "activity": "Bronze nb_02",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        },
+        "name": "Wait before refresh",
+        "dependsOn": [
+          {
+            "activity": "Gold usp_build_all",
             "dependencyConditions": [
               "Succeeded"
             ]
